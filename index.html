@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Leslie — Happy Anniversary, My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Dancing+Script:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=9" />
+</head>
+<body>
+
+  <!-- Reusable tulip SVG shape (referenced via <use href="#tulip-shape">) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="tulip-shape" viewBox="0 0 60 110">
+        <!-- Stem -->
+        <path d="M30 48 Q30 78 30 106" stroke="#4a7c2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <!-- Left leaf -->
+        <path d="M30 72 Q12 62 6 80 Q22 82 30 75 Z" fill="#6ba836"/>
+        <path d="M30 72 Q12 64 6 80" stroke="#3b6322" stroke-width="0.8" fill="none" opacity="0.55"/>
+        <!-- Right leaf (smaller) -->
+        <path d="M30 86 Q46 80 54 92 Q40 96 30 90 Z" fill="#5a9430" opacity="0.9"/>
+        <!-- Tulip: 3 petals -->
+        <g>
+          <!-- Back/left petal -->
+          <path d="M30 10 C17 12 9 24 13 42 C15 50 24 52 30 46 Z" fill="currentColor" opacity="0.82"/>
+          <!-- Back/right petal -->
+          <path d="M30 10 C43 12 51 24 47 42 C45 50 36 52 30 46 Z" fill="currentColor" opacity="0.82"/>
+          <!-- Front center petal -->
+          <path d="M30 8 C22 12 17 28 21 44 C25 52 35 52 39 44 C43 28 38 12 30 8 Z" fill="currentColor"/>
+          <!-- Soft highlight -->
+          <path d="M25 17 C22 24 22 34 25 40" stroke="rgba(255,255,255,0.45)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          <!-- Subtle petal parting line -->
+          <path d="M30 14 C30 28 30 42 30 44" stroke="rgba(0,0,0,0.12)" stroke-width="0.7" fill="none"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- =================== INTRO: LOCKPAD =================== -->
+  <div class="intro" id="intro">
+    <div class="intro-bg"></div>
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-petals" id="introPetals" aria-hidden="true"></div>
+    <div class="intro-hearts" id="introHearts" aria-hidden="true"></div>
+    <div class="intro-sparkles" id="introSparkles" aria-hidden="true"></div>
+
+    <div class="intro-header" aria-hidden="true">
+      <span class="intro-mono">— three years of us —</span>
+      <h1 class="intro-script">&ldquo;I have found the one whom my soul loves.&rdquo;</h1>
+      <span class="intro-ref">— Song of Solomon 3:4</span>
+    </div>
+
+    <div class="lockpad" id="lockpad">
+      <!-- Heart-shaped padlock with combination wheels -->
+      <div class="heart-lock" id="lockIcon" aria-hidden="true">
+        <svg viewBox="0 0 220 230" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#b277ff"/>
+              <stop offset="50%"  stop-color="#7a3fb5"/>
+              <stop offset="100%" stop-color="#3d1a6b"/>
+            </linearGradient>
+            <linearGradient id="heartShine" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="rgba(255,240,170,0.5)"/>
+              <stop offset="55%" stop-color="rgba(255,255,255,0)"/>
+            </linearGradient>
+            <linearGradient id="shackleGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"   stop-color="#b98a1a"/>
+              <stop offset="45%"  stop-color="#fff1a8"/>
+              <stop offset="100%" stop-color="#a07414"/>
+            </linearGradient>
+          </defs>
+          <!-- Shackle -->
+          <path class="heart-shackle"
+                d="M80 74 V52 a30 30 0 0 1 60 0 V74"
+                fill="none" stroke="url(#shackleGrad)" stroke-width="10" stroke-linecap="round"/>
+          <!-- Heart body -->
+          <path class="heart-body"
+                d="M110 220
+                   C 26 160, 6 98, 32 66
+                   C 58 36, 94 52, 110 82
+                   C 126 52, 162 36, 188 66
+                   C 214 98, 194 160, 110 220 Z"
+                fill="url(#heartGrad)"
+                stroke="#ffe380" stroke-width="3"/>
+          <!-- Shine overlay -->
+          <path d="M110 220
+                   C 26 160, 6 98, 32 66
+                   C 58 36, 94 52, 110 82
+                   C 126 52, 162 36, 188 66
+                   C 214 98, 194 160, 110 220 Z"
+                fill="url(#heartShine)" opacity="0.55"/>
+        </svg>
+
+        <!-- Content floating on the heart -->
+        <div class="heart-inner">
+          <p class="lock-eyebrow">For Your Eyes Only</p>
+          <p class="lock-hint" id="lockHint">spin to our special date ♥</p>
+
+          <!-- 6 rotating combination wheels -->
+          <div class="combo-lock" id="comboLock" role="group" aria-label="Combination lock">
+            <!-- Wheels built by JS for tidiness -->
+          </div>
+
+          <!-- Message -->
+          <p class="lock-message" id="lockMessage">&nbsp;</p>
+
+          <button class="enter-btn" id="enterBtn" type="button">ENTER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confetti / hearts canvases -->
+  <canvas id="fx"></canvas>
+  <div class="floaters" aria-hidden="true"></div>
+
+  <!-- =================== HERO =================== -->
+  <section class="hero" id="home">
+    <div class="hero-split">
+      <div class="side side-him">
+        <p class="side-label">him</p>
+        <h2 class="side-name">Carl Stuart</h2>
+      </div>
+      <div class="heart-center">
+        <svg viewBox="0 0 100 90" class="big-heart" aria-hidden="true">
+          <path d="M50 85 C20 65 5 45 5 28 C5 14 16 5 28 5 C38 5 46 12 50 22 C54 12 62 5 72 5 C84 5 95 14 95 28 C95 45 80 65 50 85 Z"
+                fill="url(#hg)" stroke="#fff" stroke-width="2"/>
+          <defs>
+            <linearGradient id="hg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%"  stop-color="#1B2A4E"/>
+              <stop offset="100%" stop-color="#F9C846"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="side side-her">
+        <p class="side-label">her</p>
+        <h2 class="side-name">Leslie</h2>
+      </div>
+    </div>
+
+    <!-- Anniversary banner — big III with glow + tulips -->
+    <div class="anniv-banner" aria-label="Third Anniversary">
+      <!-- Tulip bouquet corners -->
+      <div class="tulip-bouquet left" aria-hidden="true">
+        <svg class="tulip tulip-purple tulip-sway" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+        <svg class="tulip tulip-yellow tulip-sway delay-1" viewBox="0 0 60 110" style="margin-bottom:-10px"><use href="#tulip-shape"/></svg>
+      </div>
+      <div class="tulip-bouquet right" aria-hidden="true">
+        <svg class="tulip tulip-yellow tulip-sway delay-2" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+        <svg class="tulip tulip-purple tulip-sway delay-3" viewBox="0 0 60 110" style="margin-bottom:-10px"><use href="#tulip-shape"/></svg>
+      </div>
+
+      <p class="anniv-top">celebrating</p>
+      <div class="anniv-numeral" id="annivNumeral">
+        <span class="numeral-glow"></span>
+        <span class="numeral-letter">I</span>
+        <span class="numeral-letter">I</span>
+        <span class="numeral-letter">I</span>
+      </div>
+      <p class="anniv-label">Three Years of Us</p>
+      <p class="anniv-sub">April 24, 2023 — April 24, 2026</p>
+    </div>
+
+    <div class="hero-center">
+      <p class="eyebrow">Happy Anniversary, my love</p>
+      <h1 class="tagline"><span id="typed"></span><span class="caret">|</span></h1>
+
+      <div class="counter" id="counter">
+        <div><strong id="years">0</strong><span>Years</span></div>
+        <div><strong id="months">0</strong><span>Months</span></div>
+        <div><strong id="days">0</strong><span>Days</span></div>
+        <div><strong id="hours">0</strong><span>Hours</span></div>
+        <div><strong id="minutes">0</strong><span>Minutes</span></div>
+      </div>
+
+      <a href="#stats" class="btn btn-ghost">Begin the surprise ↓</a>
+    </div>
+
+    <!-- Scrolling photo strip — a little teaser of what's ahead -->
+    <div class="hero-strip" aria-hidden="true">
+      <div class="hero-strip-track" id="heroStripTrack">
+        <!-- images injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== THREE YEARS IN NUMBERS =================== -->
+  <section class="stats-section" id="stats">
+    <h2 class="section-title"><span class="title-orn">♥</span>Three Years, Measured in Love<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Because numbers can almost — almost — describe us.</p>
+
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-icon">☼</div>
+        <strong class="stat-num" data-count="1095">0</strong>
+        <span class="stat-label">Days of us</span>
+        <p class="stat-note">Every sunrise better than the last.</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">♥</div>
+        <strong class="stat-num" data-count="94608000">0</strong>
+        <span class="stat-label">Heartbeats shared</span>
+        <p class="stat-note">Every one of mine — still beats for you.</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✉</div>
+        <strong class="stat-num" data-count="1001">0</strong>
+        <span class="stat-label">"I love you Always"s</span>
+        <p class="stat-note">And I'll keep saying it forever, Love.</p>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">☕</div>
+        <strong class="stat-num" data-count="3">0</strong>
+        <span class="stat-label">Years, one promise</span>
+        <p class="stat-note">I'll choose you, always.</p>
+      </div>
+    </div>
+
+    <p class="stats-footer">
+      <span>and </span><em>infinite</em><span> moments I haven't counted yet — because I'd rather live them with you.</span>
+    </p>
+
+    <!-- A little tulip garden — our flowers, yellow and purple -->
+    <div class="tulip-garden" aria-hidden="true">
+      <svg class="tulip tulip-yellow tulip-sway"         viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+      <svg class="tulip tulip-purple tulip-sway delay-1" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+      <svg class="tulip tulip-yellow tulip-sway delay-2" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+      <svg class="tulip tulip-purple tulip-sway delay-3" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+      <svg class="tulip tulip-yellow tulip-sway delay-4" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+      <svg class="tulip tulip-purple tulip-sway"         viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+      <svg class="tulip tulip-yellow tulip-sway delay-1" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+    </div>
+  </section>
+
+  <!-- =================== REASONS I LOVE YOU =================== -->
+  <section class="reasons" id="reasons">
+    <h2 class="section-title"><span class="title-orn">♥</span>Reasons I Love You Always<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Tap a card. Some things are better whispered.</p>
+
+    <div class="reason-grid">
+      <!-- 8 flip cards -->
+      <div class="flip"><div class="flip-inner">
+        <div class="face face-front"><span>01</span></div>
+        <div class="face face-back"><p>The way you laugh at your own jokes — it's my favorite sound.</p></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-inner">
+        <div class="face face-front"><span>02</span></div>
+        <div class="face face-back"><p>You make ordinary mornings feel like little celebrations.</p></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-inner">
+        <div class="face face-front"><span>03</span></div>
+        <div class="face face-back"><p>Your kindness — even on the hardest days, you choose it.</p></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-inner">
+        <div class="face face-front"><span>04</span></div>
+        <div class="face face-back"><p>The way you hold my hand like it's the most precious thing.</p></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-inner">
+        <div class="face face-front"><span>05</span></div>
+        <div class="face face-back"><p>You turn silence into comfort and chaos into laughter.</p></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-inner">
+        <div class="face face-front"><span>06</span></div>
+        <div class="face face-back"><p>You dream big, and you make me brave enough to dream with you.</p></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-inner">
+        <div class="face face-front"><span>07</span></div>
+        <div class="face face-back"><p>Even your "bad hair days" look golden to me.</p></div>
+      </div></div>
+
+      <div class="flip"><div class="flip-inner">
+        <div class="face face-front"><span>08</span></div>
+        <div class="face face-back"><p>You, Love, are home. Every version of it.</p></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- =================== TIMELINE =================== -->
+  <section class="story" id="story">
+    <h2 class="section-title"><span class="title-orn">♥</span>Our Journey<span class="title-orn">♥</span></h2>
+    <p class="section-sub">The little moments that made us, <em>us</em>.</p>
+
+    <ol class="timeline">
+      <li class="t-him">
+        <div class="t-card">
+          <div class="t-date">The Day We Met</div>
+          <h3>A glance that changed everything</h3>
+          <p>I still remember the way you smiled, Love. It felt like the whole world paused just so I could notice you.</p>
+        </div>
+      </li>
+      <li class="t-her">
+        <div class="t-card">
+          <div class="t-date">April 24, 2023 · Day One</div>
+          <h3>The day you became my "us"</h3>
+          <p>The day we said yes to each other — the first page of the best story I'll ever tell.</p>
+        </div>
+      </li>
+      <li class="t-him">
+        <div class="t-card">
+          <div class="t-date">The First "I Love You Always"</div>
+          <h3>Three small words, a lifetime of meaning</h3>
+          <p>It didn't feel like a leap — it felt like coming home.</p>
+        </div>
+      </li>
+      <li class="t-her">
+        <div class="t-card">
+          <div class="t-date">Our Favorite Adventure</div>
+          <h3>Anywhere with you is my favorite place</h3>
+          <p>Every corner we explored became a memory I'll carry forever.</p>
+        </div>
+      </li>
+      <li class="t-him">
+        <div class="t-card">
+          <div class="t-date">Today · Our Anniversary</div>
+          <h3>Still choosing you, Leslie, every single day</h3>
+          <p>And I'd choose you again tomorrow, and the day after, and forever.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- =================== CHAPTERS OF US =================== -->
+  <section class="chapters-section" id="chapters">
+    <h2 class="section-title"><span class="title-orn">♥</span>Chapters of Us<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Three years, three chapters — and the best one is still being written.</p>
+
+    <div class="chapters-row" id="chaptersRow">
+      <article class="chapter" data-year="I">
+        <div class="chapter-ribbon">Chapter I</div>
+        <div class="chapter-year">2023 · 2024</div>
+        <h3 class="chapter-title">The Beginning</h3>
+        <p class="chapter-theme">· Finding You ·</p>
+        <div class="chapter-body">
+          <p>A quiet yes that rewrote everything. First calls that ran until sunrise, your name saved with a little heart, the first "goodnights" that felt like they were meant only for me.</p>
+          <p class="chapter-quote">"I found you — and suddenly everything made sense."</p>
+        </div>
+        <button class="chapter-toggle" aria-expanded="false">open chapter ↓</button>
+      </article>
+
+      <article class="chapter" data-year="II">
+        <div class="chapter-ribbon">Chapter II</div>
+        <div class="chapter-year">2024 · 2025</div>
+        <h3 class="chapter-title">The Growing</h3>
+        <p class="chapter-theme">· Building Us ·</p>
+        <div class="chapter-body">
+          <p>The year we learned how to love through miles. Voice notes replayed at 3 AM, sunrises shared over screens, the little arguments that made us softer, the laughter that stitched us closer.</p>
+          <p class="chapter-quote">"Distance taught me how loud love can be in the quiet."</p>
+        </div>
+        <button class="chapter-toggle" aria-expanded="false">open chapter ↓</button>
+      </article>
+
+      <article class="chapter" data-year="III">
+        <div class="chapter-ribbon">Chapter III</div>
+        <div class="chapter-year">2025 · 2026</div>
+        <h3 class="chapter-title">The Choosing</h3>
+        <p class="chapter-theme">· Forever, on Purpose ·</p>
+        <div class="chapter-body">
+          <p>This year I stopped asking if this was the one — and started building a life that said you were. Every little choice, Love, was a quiet <em>yes</em> to you, over and over again.</p>
+          <p class="chapter-quote">"Three years in, and loving you is still my favorite habit."</p>
+        </div>
+        <button class="chapter-toggle" aria-expanded="false">open chapter ↓</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- =================== BUCKET LIST / THINGS WE'LL DO =================== -->
+  <section class="bucket-section" id="bucket">
+    <h2 class="section-title"><span class="title-orn">✦</span>Things We'll Do<span class="title-orn">✦</span></h2>
+    <p class="section-sub">our little list of someday-s. tap each one when we finally do it ♥</p>
+
+    <ul class="bucket-list" id="bucketList" aria-label="Our bucket list together">
+      <!-- Built by JS so she can check them and it saves -->
+    </ul>
+
+    <div class="bucket-progress">
+      <div class="bp-bar"><div class="bp-fill" id="bucketFill"></div></div>
+      <p class="bp-label">
+        <span id="bucketDone">0</span> / <span id="bucketTotal">0</span> someday-s · <em id="bucketPct">0%</em> of our list
+      </p>
+    </div>
+  </section>
+
+  <!-- =================== POLAROID GALLERY — favorites =================== -->
+  <section class="gallery" id="gallery">
+    <h2 class="section-title"><span class="title-orn">♥</span>Our Favorite Moments<span class="title-orn">♥</span></h2>
+    <p class="section-sub">A few of my favorite frames of us, Love.</p>
+
+    <div class="polaroids">
+      <figure class="pola pola-1"><div class="pola-ph"><img src="assets/IMG_2586.jpeg" alt="That smile of yours" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/IMG_2167.jpeg'" /></div><figcaption>That smile of yours</figcaption></figure>
+      <figure class="pola pola-2"><div class="pola-ph"><img src="assets/IMG_2167.jpeg" alt="Us, always us"       loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/IMG_2575.jpeg'" /></div><figcaption>Us, always us</figcaption></figure>
+      <figure class="pola pola-3"><div class="pola-ph"><img src="assets/IMG_2591.jpeg" alt="My favorite person"  loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/IMG_2170.jpeg'" /></div><figcaption>My favorite person</figcaption></figure>
+      <figure class="pola pola-4"><div class="pola-ph"><img src="assets/IMG_2599.jpeg" alt="Sweet little moments" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/IMG_2167.jpeg'" /></div><figcaption>Sweet little moments</figcaption></figure>
+      <figure class="pola pola-5"><div class="pola-ph"><img src="assets/IMG_2595.jpeg" alt="Long distance, close hearts" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/IMG_2581.jpeg'" /></div><figcaption>Long distance, close hearts</figcaption></figure>
+      <figure class="pola pola-6"><div class="pola-ph"><img src="assets/IMG_2605.jpeg" alt="You, my home"        loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/IMG_2170.jpeg'" /></div><figcaption>You, my home ♥</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- =================== MEMORY MATCH GAME =================== -->
+  <section class="match-section" id="match">
+    <h2 class="section-title"><span class="title-orn">♥</span>Find Us Again<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Flip the cards. Match every memory. Win my heart (again).</p>
+
+    <div class="match-wrap">
+      <div class="match-stats">
+        <div class="ms-unit"><span class="ms-num" id="matchMoves">0</span><span class="ms-label">flips</span></div>
+        <div class="ms-unit"><span class="ms-num" id="matchPairs">0</span><span class="ms-label">found</span></div>
+        <div class="ms-unit"><span class="ms-num" id="matchTimer">0:00</span><span class="ms-label">time</span></div>
+        <button class="ms-restart" id="matchRestart" type="button" aria-label="Restart match game">↻ restart</button>
+      </div>
+
+      <div class="match-grid" id="matchGrid" aria-label="Memory match board">
+        <!-- Built by JS -->
+      </div>
+
+      <div class="match-win" id="matchWin" aria-hidden="true">
+        <div class="mw-card">
+          <div class="mw-heart">♥</div>
+          <h3>you found us every time.</h3>
+          <p id="matchWinText">three years, every memory matched.</p>
+          <button class="mw-again" id="matchAgain" type="button">play again ♥</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== VIDEO SPOTLIGHT =================== -->
+  <section class="video-spot" id="video">
+    <h2 class="section-title"><span class="title-orn">♥</span>A Little Moment of You<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Press play — I rewatch this more than I should admit.</p>
+
+    <div class="video-wrap">
+      <video
+        id="ourVideo"
+        src="assets/20260111_222035657.mp4"
+        poster="assets/20260111_222035657.jpeg"
+        controls
+        playsinline
+        preload="metadata">
+        Sorry, your browser doesn't support embedded videos.
+      </video>
+    </div>
+  </section>
+
+  <!-- =================== PHOTO WALL — every picture =================== -->
+  <section class="photowall-section" id="photowall">
+    <h2 class="section-title"><span class="title-orn">♥</span>Every Memory of Us<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Every picture, every smile, every "us" — tap any to see it bigger.</p>
+
+    <div class="photowall" id="photoWall">
+      <!-- photos injected by JS -->
+    </div>
+    <p class="photowall-hint">Each one, a little piece of us ♥</p>
+  </section>
+
+  <!-- =================== ACROSS THE MILES — LONG DISTANCE =================== -->
+  <section class="miles-section" id="miles">
+    <h2 class="section-title"><span class="title-orn">♥</span>Across the Miles<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Because loving you long distance taught me that <em>miles can't measure us</em>.</p>
+
+    <div class="miles-card">
+      <!-- Animated map -->
+      <div class="miles-map-wrap">
+        <svg class="miles-map" viewBox="0 0 800 280" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="milesSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="#1a1658"/>
+              <stop offset="60%"  stop-color="#2a155e"/>
+              <stop offset="100%" stop-color="#0a0c2e"/>
+            </linearGradient>
+            <linearGradient id="milesLand" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"   stop-color="rgba(178,119,255,0.4)"/>
+              <stop offset="100%" stop-color="rgba(10,12,46,0.6)"/>
+            </linearGradient>
+            <radialGradient id="milesGlow">
+              <stop offset="0%" stop-color="rgba(255,216,77,0.6)"/>
+              <stop offset="100%" stop-color="rgba(255,216,77,0)"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Sky -->
+          <rect x="0" y="0" width="800" height="280" fill="url(#milesSky)"/>
+          <!-- Stars -->
+          <g class="miles-stars">
+            <circle cx="60"  cy="40"  r="1.2" fill="#fff"/>
+            <circle cx="140" cy="70"  r="0.9" fill="#ffe380"/>
+            <circle cx="220" cy="30"  r="1.1" fill="#fff"/>
+            <circle cx="320" cy="55"  r="0.7" fill="#fff"/>
+            <circle cx="420" cy="22"  r="1"   fill="#ffe380"/>
+            <circle cx="520" cy="60"  r="0.8" fill="#fff"/>
+            <circle cx="620" cy="35"  r="1.2" fill="#fff"/>
+            <circle cx="720" cy="70"  r="0.9" fill="#ffe380"/>
+            <circle cx="90"  cy="120" r="0.7" fill="#fff"/>
+            <circle cx="380" cy="100" r="0.9" fill="#ffe380"/>
+            <circle cx="680" cy="110" r="0.8" fill="#fff"/>
+          </g>
+          <!-- Rolling land silhouette -->
+          <path class="miles-land"
+                d="M0 210
+                   Q 120 170 240 200
+                   T 480 195
+                   T 720 200
+                   T 800 198
+                   L 800 280 L 0 280 Z"
+                fill="url(#milesLand)"/>
+          <!-- Arc of travel between the two pins -->
+          <path class="miles-path"
+                d="M 150 200 Q 400 40 650 200"
+                fill="none"
+                stroke="rgba(255,216,77,0.85)"
+                stroke-width="2"
+                stroke-dasharray="4 8"
+                stroke-linecap="round"/>
+
+          <!-- Glowing halos around pins -->
+          <circle cx="150" cy="200" r="28" fill="url(#milesGlow)"/>
+          <circle cx="650" cy="200" r="28" fill="url(#milesGlow)"/>
+
+          <!-- Pin: ME -->
+          <g class="miles-pin miles-pin-me" transform="translate(150 200)">
+            <circle r="11" fill="#7a3fb5" stroke="#ffd84d" stroke-width="2"/>
+            <circle r="4"  fill="#fff4b8"/>
+            <text y="32" text-anchor="middle" fill="#ffd84d"
+                  font-family="'Inter', sans-serif" font-size="11"
+                  font-weight="700" letter-spacing="2.5">ME</text>
+          </g>
+
+          <!-- Pin: YOU -->
+          <g class="miles-pin miles-pin-you" transform="translate(650 200)">
+            <circle r="11" fill="#ffd84d" stroke="#7a3fb5" stroke-width="2"/>
+            <circle r="4"  fill="#3d1a6b"/>
+            <text y="32" text-anchor="middle" fill="#ffd84d"
+                  font-family="'Inter', sans-serif" font-size="11"
+                  font-weight="700" letter-spacing="2.5">YOU</text>
+          </g>
+
+          <!-- Animated heart flying between them -->
+          <g class="miles-plane">
+            <circle r="10" fill="rgba(255, 216, 77, 0.25)"/>
+            <text text-anchor="middle" dominant-baseline="central"
+                  fill="#ffd84d" font-size="14" font-weight="700">♥</text>
+          </g>
+
+          <!-- Central distance label -->
+          <g class="miles-count-group" transform="translate(400 70)">
+            <rect x="-78" y="-20" width="156" height="42" rx="21"
+                  fill="rgba(10,12,46,0.65)" stroke="rgba(255,216,77,0.55)"/>
+            <text class="miles-count-num" id="milesCountNum"
+                  y="2" text-anchor="middle"
+                  fill="#ffd84d"
+                  font-family="'Cormorant Garamond', serif"
+                  font-size="22" font-weight="700">— km —</text>
+            <text y="17" text-anchor="middle"
+                  fill="rgba(255, 244, 200, 0.85)"
+                  font-family="'Inter', sans-serif"
+                  font-size="8" letter-spacing="3"
+                  font-weight="600">APART · ALWAYS TOGETHER</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Dual clocks -->
+      <div class="miles-clocks">
+        <div class="miles-clock miles-clock-me">
+          <div class="mc-label">HERE</div>
+          <div class="mc-time" id="clockHere">--:--</div>
+          <div class="mc-sub">my side of the sky</div>
+        </div>
+
+        <div class="mc-between" aria-hidden="true">
+          <span class="mcb-line"></span>
+          <span class="mcb-heart">♥</span>
+          <span class="mcb-line"></span>
+        </div>
+
+        <div class="miles-clock miles-clock-you">
+          <div class="mc-label">WITH YOU</div>
+          <div class="mc-time" id="clockThere">--:--</div>
+          <div class="mc-sub">yours, always</div>
+        </div>
+      </div>
+
+      <p class="miles-line">No matter the time zone, Love — my heart is always on your hour.</p>
+    </div>
+  </section>
+
+  <!-- =================== LIGHTBOX =================== -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
+    <div class="lb-stage">
+      <img class="lb-img" id="lbImg" alt="" />
+    </div>
+    <p class="lb-counter" id="lbCounter"></p>
+  </div>
+
+  <!-- =================== BALLOONS =================== -->
+  <section class="balloons-section" id="balloons">
+    <h2 class="section-title"><span class="title-orn">♥</span>Pop a Balloon<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Each one hides a tiny message for you.</p>
+
+    <div class="balloons" id="balloonsArea">
+      <!-- balloons injected by JS -->
+    </div>
+    <p class="balloons-hint">Click every balloon to find them all ♥</p>
+  </section>
+
+  <!-- =================== SNOW GLOBE OF US =================== -->
+  <section class="globe-section" id="globe">
+    <h2 class="section-title"><span class="title-orn">✦</span>Our Little World<span class="title-orn">✦</span></h2>
+    <p class="section-sub">Shake the globe, my love — see what lives inside it.</p>
+
+    <div class="globe-wrap">
+      <div class="globe" id="snowGlobe" role="button" tabindex="0" aria-label="Shake the snow globe">
+        <div class="globe-glass">
+          <div class="globe-photo">
+            <img id="globeImg" src="assets/IMG_2586.jpeg"
+                 onerror="this.onerror=null;this.src='assets/IMG_2167.jpeg'"
+                 alt="Us, together" loading="lazy" decoding="async"/>
+          </div>
+          <div class="globe-snow" id="globeSnow" aria-hidden="true"></div>
+          <div class="globe-caption" id="globeCaption">you + me</div>
+          <div class="globe-shine" aria-hidden="true"></div>
+        </div>
+        <div class="globe-base">
+          <span class="gb-plate">LESLIE ♥ CARL · 2026</span>
+        </div>
+      </div>
+      <p class="globe-hint">tap or shake to make it snow ♥</p>
+    </div>
+  </section>
+
+  <!-- =================== SCRATCH CARD =================== -->
+  <section class="scratch-section" id="scratch">
+    <h2 class="section-title"><span class="title-orn">♥</span>A Secret Just For You<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Scratch the card to reveal it.</p>
+
+    <div class="scratch-wrap">
+      <div class="scratch-reveal">
+        <p class="scratch-eyebrow">psst...</p>
+        <p class="scratch-message">I would choose you, <em>in every lifetime</em>, a thousand times over.</p>
+        <p class="scratch-sig">— yours, always</p>
+      </div>
+      <canvas id="scratchCanvas" class="scratch-canvas"></canvas>
+    </div>
+    <p class="scratch-hint">Drag across the card ♥</p>
+  </section>
+
+  <!-- =================== PHOTO SCRATCH CARDS =================== -->
+  <section class="pscratch-section" id="pscratch">
+    <h2 class="section-title"><span class="title-orn">♥</span>Scratch to Remember<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Four cards. Four moments. Drag across each one, Love.</p>
+
+    <div class="pscratch-grid" id="pscratchGrid">
+      <!-- Built by JS — each card contains a <canvas> cover + an <img> underneath -->
+    </div>
+  </section>
+
+  <!-- =================== JAR OF LOVE NOTES =================== -->
+  <section class="jar-section" id="jar">
+    <h2 class="section-title"><span class="title-orn">♥</span>A Jar of Love Notes<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Tap the jar, Love — a little note for whenever you need one.</p>
+
+    <div class="jar-wrap">
+      <div class="jar" id="jarEl" role="button" tabindex="0" aria-label="Shake the jar to pick a love note">
+        <svg viewBox="0 0 200 280" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"   stop-color="rgba(178,119,255,0.25)"/>
+              <stop offset="45%"  stop-color="rgba(255,255,255,0.35)"/>
+              <stop offset="100%" stop-color="rgba(122,63,181,0.25)"/>
+            </linearGradient>
+            <linearGradient id="jarLid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="#ffe380"/>
+              <stop offset="60%" stop-color="#ffc107"/>
+              <stop offset="100%" stop-color="#a07414"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Ribbon -->
+          <path class="jar-ribbon" d="M40 64 Q100 52 160 64 L160 70 Q100 58 40 70 Z"
+                fill="#ffd84d" opacity="0.85"/>
+
+          <!-- Lid -->
+          <rect class="jar-lid" x="52" y="38" width="96" height="30" rx="6"
+                fill="url(#jarLid)" stroke="rgba(10,12,46,0.4)" stroke-width="1"/>
+          <rect x="52" y="56" width="96" height="12" rx="3" fill="rgba(0,0,0,0.12)"/>
+
+          <!-- Body -->
+          <path class="jar-body"
+                d="M48 78
+                   Q48 68 58 68
+                   L142 68
+                   Q152 68 152 78
+                   L152 252
+                   Q152 262 142 262
+                   L58 262
+                   Q48 262 48 252 Z"
+                fill="url(#jarGlass)"
+                stroke="rgba(255,255,255,0.55)"
+                stroke-width="2"/>
+
+          <!-- Inner highlight -->
+          <path d="M62 92 L62 234" stroke="rgba(255,255,255,0.55)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M140 96 L140 230" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-linecap="round"/>
+
+          <!-- Folded paper scrolls inside (8 of them) -->
+          <g class="jar-papers">
+            <rect x="68"  y="208" width="26" height="16" rx="2" fill="#fff4b8" transform="rotate(-8 81 216)"/>
+            <rect x="100" y="212" width="24" height="14" rx="2" fill="#ffe89e" transform="rotate(5 112 219)"/>
+            <rect x="126" y="206" width="22" height="14" rx="2" fill="#fff4b8" transform="rotate(-3 137 213)"/>
+            <rect x="72"  y="186" width="22" height="14" rx="2" fill="#ffe89e" transform="rotate(10 83 193)"/>
+            <rect x="100" y="188" width="26" height="16" rx="2" fill="#fff4b8" transform="rotate(-6 113 196)"/>
+            <rect x="128" y="184" width="20" height="14" rx="2" fill="#ffe89e" transform="rotate(8 138 191)"/>
+            <rect x="82"  y="166" width="24" height="14" rx="2" fill="#fff4b8" transform="rotate(-2 94 173)"/>
+            <rect x="110" y="168" width="22" height="16" rx="2" fill="#ffe89e" transform="rotate(6 121 176)"/>
+          </g>
+
+          <!-- Label -->
+          <rect class="jar-label" x="58" y="148" width="84" height="30" rx="2"
+                fill="#fff4b8" stroke="#c49225" stroke-width="0.8"/>
+          <text class="jar-label-text" x="100" y="165" text-anchor="middle"
+                fill="#5b2f8e"
+                font-family="'Dancing Script', cursive"
+                font-size="18" font-weight="700">love notes</text>
+          <text x="100" y="174" text-anchor="middle"
+                fill="rgba(91,47,142,0.75)"
+                font-family="'Inter', sans-serif"
+                font-size="7" letter-spacing="2">FOR LESLIE · ♥</text>
+
+          <!-- Lid highlight -->
+          <rect x="56" y="40" width="88" height="4" rx="2" fill="rgba(255,255,255,0.55)"/>
+        </svg>
+      </div>
+      <p class="jar-hint">tap the jar ♥</p>
+
+      <!-- Popup note paper -->
+      <div class="jar-note" id="jarNote" aria-hidden="true">
+        <div class="jar-note-card">
+          <span class="jar-note-corner tl"></span>
+          <span class="jar-note-corner tr"></span>
+          <span class="jar-note-corner bl"></span>
+          <span class="jar-note-corner br"></span>
+          <p class="jar-note-text" id="jarNoteText">—</p>
+          <p class="jar-note-sig">— yours ♥</p>
+          <button class="jar-note-again" id="jarNoteAgain">one more ↻</button>
+          <button class="jar-note-close" id="jarNoteClose" aria-label="Close">×</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== BIBLE VERSE — A LOVE LIKE THIS =================== -->
+  <section class="verse-section" id="verse">
+    <h2 class="section-title"><span class="title-orn">♥</span>A Love Like This<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Because some truths about love were written long before us, Love.</p>
+
+    <div class="verse-intro">
+      <div class="verse-icon" aria-hidden="true">✝</div>
+      <p class="verse-eyebrow">from God's word · on love</p>
+      <p class="verse-lead">Eleven little notes from Heaven that sound exactly like us, Love.</p>
+    </div>
+
+    <div class="verse-garden">
+
+      <figure class="v-card v-highlight">
+        <div class="tulip-bouquet left" aria-hidden="true">
+          <svg class="tulip tulip-purple tulip-sway"         viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-yellow tulip-sway delay-2" viewBox="0 0 60 110" style="margin-bottom:-14px"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-purple tulip-sway delay-4" viewBox="0 0 60 110" style="margin-bottom:-6px"><use href="#tulip-shape"/></svg>
+        </div>
+        <div class="tulip-bouquet right" aria-hidden="true">
+          <svg class="tulip tulip-yellow tulip-sway delay-1" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-purple tulip-sway delay-3" viewBox="0 0 60 110" style="margin-bottom:-14px"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-yellow tulip-sway"         viewBox="0 0 60 110" style="margin-bottom:-6px"><use href="#tulip-shape"/></svg>
+        </div>
+        <span class="v-ornament" aria-hidden="true">♥</span>
+        <p class="v-text">"I have found the one whom my soul loves."</p>
+        <figcaption class="v-ref">Song of Solomon 3:4</figcaption>
+      </figure>
+
+      <figure class="v-card">
+        <p class="v-text">"Be completely humble and gentle; be patient, bearing with one another in love. Make every effort to keep the unity of the spirit through the bond of peace."</p>
+        <figcaption class="v-ref">Ephesians 4:2–3</figcaption>
+      </figure>
+
+      <figure class="v-card">
+        <p class="v-text">"And over all these virtues put on love, which binds them all together in perfect unity."</p>
+        <figcaption class="v-ref">Colossians 3:14</figcaption>
+      </figure>
+
+      <figure class="v-card v-short">
+        <p class="v-text">"Do everything in love."</p>
+        <figcaption class="v-ref">1 Corinthians 16:14</figcaption>
+      </figure>
+
+      <figure class="v-card">
+        <p class="v-text">"And hope does not put us to shame, because God's love has been poured into our hearts through the Holy Spirit who has been given to us."</p>
+        <figcaption class="v-ref">Romans 5:5</figcaption>
+      </figure>
+
+      <figure class="v-card">
+        <p class="v-text">"Two are better than one, because they have a good return for their labor: if either of them falls down, one can help the other up."</p>
+        <figcaption class="v-ref">Ecclesiastes 4:9–10</figcaption>
+      </figure>
+
+      <figure class="v-card v-highlight">
+        <div class="tulip-bouquet left" aria-hidden="true">
+          <svg class="tulip tulip-yellow tulip-sway"         viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-purple tulip-sway delay-2" viewBox="0 0 60 110" style="margin-bottom:-14px"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-yellow tulip-sway delay-4" viewBox="0 0 60 110" style="margin-bottom:-6px"><use href="#tulip-shape"/></svg>
+        </div>
+        <div class="tulip-bouquet right" aria-hidden="true">
+          <svg class="tulip tulip-purple tulip-sway delay-1" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-yellow tulip-sway delay-3" viewBox="0 0 60 110" style="margin-bottom:-14px"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-purple tulip-sway"         viewBox="0 0 60 110" style="margin-bottom:-6px"><use href="#tulip-shape"/></svg>
+        </div>
+        <span class="v-ornament" aria-hidden="true">✝</span>
+        <p class="v-text">"So it was not you who sent me here, but God."</p>
+        <figcaption class="v-ref">Genesis 45:8</figcaption>
+      </figure>
+
+      <figure class="v-card">
+        <p class="v-text">"No one has ever seen God; but if we love one another, God lives in us and his love is made complete in us."</p>
+        <figcaption class="v-ref">1 John 4:12</figcaption>
+      </figure>
+
+      <figure class="v-card v-short">
+        <p class="v-text">"Where you go I will go, and where you stay I will stay."</p>
+        <figcaption class="v-ref">Ruth 1:16</figcaption>
+      </figure>
+
+      <figure class="v-card">
+        <p class="v-text">"May the Lord make your love increase and overflow for each other and for everyone else, just as ours does for you."</p>
+        <figcaption class="v-ref">1 Thessalonians 3:12</figcaption>
+      </figure>
+
+      <figure class="v-card v-highlight">
+        <div class="tulip-bouquet left" aria-hidden="true">
+          <svg class="tulip tulip-purple tulip-sway delay-2" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-yellow tulip-sway"         viewBox="0 0 60 110" style="margin-bottom:-14px"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-purple tulip-sway delay-4" viewBox="0 0 60 110" style="margin-bottom:-6px"><use href="#tulip-shape"/></svg>
+        </div>
+        <div class="tulip-bouquet right" aria-hidden="true">
+          <svg class="tulip tulip-yellow tulip-sway delay-3" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-purple tulip-sway delay-1" viewBox="0 0 60 110" style="margin-bottom:-14px"><use href="#tulip-shape"/></svg>
+          <svg class="tulip tulip-yellow tulip-sway"         viewBox="0 0 60 110" style="margin-bottom:-6px"><use href="#tulip-shape"/></svg>
+        </div>
+        <span class="v-ornament" aria-hidden="true">♥</span>
+        <p class="v-text">"You are altogether beautiful, my darling; there is no flaw in you."</p>
+        <figcaption class="v-ref">Song of Solomon 4:7</figcaption>
+      </figure>
+
+    </div>
+
+    <p class="verse-closing">
+      And this — <em>this</em> — is the love I choose with you, Leslie. Today, tomorrow, across every mile.
+    </p>
+  </section>
+
+  <!-- =================== OUR STARS / CONSTELLATION =================== -->
+  <section class="stars-section" id="stars">
+    <canvas class="stars-canvas" id="starsCanvas" aria-hidden="true"></canvas>
+    <div class="stars-shooting" id="starsShooting" aria-hidden="true"></div>
+
+    <div class="stars-inner">
+      <h2 class="section-title"><span class="title-orn">✦</span>Our Stars<span class="title-orn">✦</span></h2>
+      <p class="section-sub">In every universe, I'd still find you, Leslie.</p>
+
+      <div class="stars-card">
+        <p class="stars-poem">
+          I looked up one night and realized —<br/>
+          every star that ever burned<br/>
+          was just practice for the way <em>you</em> shine.
+        </p>
+        <p class="stars-sig">— with all my forever, Carl Stuart ♥</p>
+        <p class="stars-hint">
+          <span class="sh-dot"></span>
+          trace the dots — they spell us
+          <span class="sh-dot"></span>
+        </p>
+      </div>
+
+      <button class="stars-wish" id="starsWish" type="button" title="Make a wish">
+        <span class="sw-star">✦</span>
+        <span class="sw-label">make a wish</span>
+      </button>
+      <p class="stars-wish-msg" id="starsWishMsg" aria-live="polite">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- =================== TIME CAPSULE =================== -->
+  <section class="capsule-section" id="capsule">
+    <h2 class="section-title"><span class="title-orn">✉</span>A Time Capsule<span class="title-orn">✉</span></h2>
+    <p class="section-sub">Sealed today — to be opened together on our 4th anniversary.</p>
+
+    <div class="capsule-wrap">
+      <!-- Live countdown to April 24, 2027 -->
+      <div class="capsule-countdown" id="capsuleCountdown" aria-live="polite">
+        <div class="cc-unit"><span class="cc-num" data-u="d">--</span><span class="cc-label">days</span></div>
+        <div class="cc-sep">:</div>
+        <div class="cc-unit"><span class="cc-num" data-u="h">--</span><span class="cc-label">hours</span></div>
+        <div class="cc-sep">:</div>
+        <div class="cc-unit"><span class="cc-num" data-u="m">--</span><span class="cc-label">minutes</span></div>
+        <div class="cc-sep">:</div>
+        <div class="cc-unit"><span class="cc-num" data-u="s">--</span><span class="cc-label">seconds</span></div>
+      </div>
+
+      <!-- The capsule/chest -->
+      <div class="capsule" id="capsule3d" role="button" tabindex="0" aria-label="Open time capsule — peek inside">
+        <svg class="capsule-svg" viewBox="0 0 420 280">
+          <defs>
+            <linearGradient id="capsBody" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="#7a3fb5"/>
+              <stop offset="50%" stop-color="#3d1a6b"/>
+              <stop offset="100%" stop-color="#1a1658"/>
+            </linearGradient>
+            <linearGradient id="capsLid" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%"  stop-color="#ffe380"/>
+              <stop offset="50%" stop-color="#ffc107"/>
+              <stop offset="100%" stop-color="#b38a00"/>
+            </linearGradient>
+            <linearGradient id="capsGold" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%"   stop-color="#b98a1a"/>
+              <stop offset="50%"  stop-color="#fff1a8"/>
+              <stop offset="100%" stop-color="#a07414"/>
+            </linearGradient>
+          </defs>
+          <!-- Chest body -->
+          <rect class="caps-body" x="40" y="150" width="340" height="110" rx="10"
+                fill="url(#capsBody)" stroke="url(#capsGold)" stroke-width="3"/>
+          <!-- Gold band accents on body -->
+          <rect x="40" y="200" width="340" height="3" fill="rgba(255,216,77,0.45)"/>
+          <rect x="40" y="240" width="340" height="3" fill="rgba(255,216,77,0.45)"/>
+          <!-- Lid (the part that lifts) -->
+          <g class="caps-lid-group">
+            <path class="caps-lid" d="M40 150 Q210 70 380 150 L380 175 L40 175 Z"
+                  fill="url(#capsLid)" stroke="url(#capsGold)" stroke-width="3"/>
+            <!-- Ribbon across the lid -->
+            <path class="caps-ribbon" d="M210 95 L210 175" stroke="#7a3fb5" stroke-width="14" opacity="0.9"/>
+            <!-- Wax seal -->
+            <circle class="caps-seal" cx="210" cy="140" r="26" fill="#7a3fb5" stroke="#ffd84d" stroke-width="2"/>
+            <text class="caps-sealtext" x="210" y="148" text-anchor="middle"
+                  fill="#ffe380" font-family="Cormorant Garamond, serif" font-weight="700" font-size="20">L&amp;C</text>
+          </g>
+          <!-- Sparkle dust -->
+          <g class="caps-sparks">
+            <circle cx="80"  cy="260" r="2"   fill="#ffe380"/>
+            <circle cx="140" cy="268" r="1.4" fill="#ffe380"/>
+            <circle cx="280" cy="262" r="1.8" fill="#ffe380"/>
+            <circle cx="340" cy="258" r="1.4" fill="#ffe380"/>
+            <circle cx="210" cy="272" r="1.2" fill="#ffe380"/>
+          </g>
+        </svg>
+        <p class="capsule-hint">click the seal to peek inside ♥</p>
+      </div>
+    </div>
+
+    <!-- The hidden letter that pops open when user clicks the capsule -->
+    <div class="capsule-letter" id="capsuleLetter" aria-hidden="true">
+      <div class="cl-sheet" role="dialog" aria-label="Time capsule letter">
+        <p class="cl-date">Sealed · April 24, 2026</p>
+        <h3 class="cl-title">Dear Leslie — read this again next April.</h3>
+        <p>By the time you open this, we'll have loved each other for four whole years.
+          Another year of "goodnight"s across the miles. Another year of tiny wins and tiny losses.
+          Another year of me choosing you on purpose — every single day.</p>
+        <p>If I'm right, and I usually am about you, the miles will be smaller by then.
+          The hugs will be longer. And this little capsule will remind you:
+          <em>in 2026, he already knew forever.</em></p>
+        <p class="cl-sig">always yours,<br/>— Carl Stuart ♥</p>
+        <button class="cl-close" id="clClose" type="button">seal it back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== OPEN WHEN… =================== -->
+  <section class="openwhen-section" id="openwhen">
+    <h2 class="section-title"><span class="title-orn">✉</span>Open When...<span class="title-orn">✉</span></h2>
+    <p class="section-sub">Little envelopes for every kind of day. Tap one, my love.</p>
+
+    <div class="ow-grid" id="owGrid" aria-label="Open-When envelopes">
+      <!-- Built by JS — keeps things tidy -->
+    </div>
+
+    <!-- Modal for the opened envelope -->
+    <div class="ow-modal" id="owModal" aria-hidden="true">
+      <div class="ow-letter" role="dialog" aria-label="Opened envelope">
+        <button class="owl-x" id="owlX" type="button" aria-label="Close">×</button>
+        <div class="owl-stamp" aria-hidden="true">L♥C</div>
+        <p class="owl-when" id="owlWhen">open when…</p>
+        <h3 class="owl-title" id="owlTitle">loading</h3>
+        <p class="owl-body" id="owlBody"></p>
+        <p class="owl-sig">always yours, Carl Stuart ♥</p>
+        <button class="owl-close" id="owlClose" type="button">seal it back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================== PERSONALIZED LOVE LETTER GENERATOR =================== -->
+  <section class="gen-section" id="generator">
+    <h2 class="section-title"><span class="title-orn">✉</span>A Letter, Written Just For You<span class="title-orn">✉</span></h2>
+    <p class="section-sub">tell the page a little about today — i'll write the rest.</p>
+
+    <form class="gen-form" id="genForm" autocomplete="off" onsubmit="return false;">
+      <label class="gen-field">
+        <span class="gf-label">your name</span>
+        <input type="text" id="genName" placeholder="Leslie" maxlength="24" value="Leslie"/>
+      </label>
+      <label class="gen-field">
+        <span class="gf-label">your mood today</span>
+        <select id="genMood">
+          <option value="happy">happy</option>
+          <option value="tired">tired</option>
+          <option value="missing">missing you</option>
+          <option value="sad">a little sad</option>
+          <option value="excited">excited</option>
+          <option value="in-love">just in love</option>
+        </select>
+      </label>
+      <label class="gen-field">
+        <span class="gf-label">one word that describes <em>us</em></span>
+        <input type="text" id="genWord" placeholder="forever" maxlength="20" value="forever"/>
+      </label>
+      <label class="gen-field">
+        <span class="gf-label">my favorite thing about you</span>
+        <input type="text" id="genThing" placeholder="your laugh" maxlength="40" value="your laugh"/>
+      </label>
+      <button class="gen-go" id="genBtn" type="submit">write my letter ♥</button>
+    </form>
+
+    <article class="gen-letter" id="genLetter" aria-live="polite">
+      <p class="gl-date" id="glDate">&nbsp;</p>
+      <h3 class="gl-open">my <span id="glName">Leslie</span>,</h3>
+      <div class="gl-body" id="glBody">
+        <p class="gl-placeholder">press the button up there, my love — a letter is waiting to be written for you.</p>
+      </div>
+      <p class="gl-sig">always yours,<br/><em>Carl Stuart</em> ♥</p>
+    </article>
+  </section>
+
+  <!-- =================== LOVE LETTER + FINALE =================== -->
+  <section class="letter" id="letter">
+    <h2 class="section-title"><span class="title-orn">♥</span>A Letter For You<span class="title-orn">♥</span></h2>
+    <p class="section-sub">Click the wax seal to open it, my love.</p>
+
+    <div class="envelope-wrap">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open letter">
+        <div class="env-back"></div>
+        <div class="env-flap"></div>
+        <div class="env-seal" aria-hidden="true">
+          <span class="seal-inner">L<span class="seal-amp">&amp;</span>C</span>
+        </div>
+        <div class="env-peek" aria-hidden="true"></div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">click the seal to open ♥</p>
+
+      <div class="letter-reveal" id="letterReveal" aria-hidden="true">
+        <article class="letter-card" id="letterCard">
+          <div class="letter-corner tl" aria-hidden="true"></div>
+          <div class="letter-corner tr" aria-hidden="true"></div>
+          <div class="letter-corner bl" aria-hidden="true"></div>
+          <div class="letter-corner br" aria-hidden="true"></div>
+
+          <p class="letter-date">April 24, 2026 · our third spring</p>
+          <p class="salutation">My dearest Leslie,</p>
+          <p>Three years ago today, you walked into my life and quietly rewrote every definition I had of home. I didn't know it yet, but from that very first "yes," I'd already lost the ability to imagine a future without you in it.</p>
+          <p>Distance has tried its hardest to make us smaller — the time zones, the silence between calls, the nights I reach across the pillow and find only your memory. But somehow, every single day, you make my world bigger instead. You are proof that love doesn't need to be close to be real — it just needs to be <em>you</em>.</p>
+          <p>Thank you for your kindness on my hard days, your laughter on my tired ones, and your love on every single one in between. For the voice notes I replay when I miss you. For the way you say my name like it matters.</p>
+          <p>From that first day — April 24, 2023 — to this one, loving you has been the easiest, happiest thing I've ever done. So here's my promise for year four, and every year after: I will keep choosing you — across oceans, across time, across whatever life sends. <em>You are my person, Leslie. My always.</em></p>
+          <p class="closing">Yours — across every mile,</p>
+
+          <!-- Handwritten signature that draws itself -->
+          <svg class="signature-svg" id="signatureSvg" viewBox="0 0 420 110" aria-label="Carl Stuart">
+            <path class="sig-path"
+                  d="M20 78
+                     C 28 40, 58 30, 70 60
+                     C 76 76, 64 88, 54 84
+                     C 48 82, 54 68, 64 64
+                     C 82 56, 100 64, 108 78
+                     C 112 86, 118 84, 124 74
+                     L 140 50
+                     M 132 66 L 156 66
+                     M 160 78
+                     C 168 48, 188 40, 196 64
+                     C 200 76, 192 86, 184 84
+                     C 176 82, 182 68, 192 64
+                     L 214 56
+                     M 220 80
+                     C 230 54, 256 44, 262 64
+                     C 266 76, 254 86, 248 80
+                     C 242 74, 258 62, 272 66
+                     C 286 70, 288 86, 300 82
+                     L 320 58
+                     M 310 74 L 334 74
+                     M 336 78
+                     C 342 52, 368 46, 374 68
+                     C 378 80, 366 88, 360 82
+                     C 354 76, 370 64, 384 70
+                     C 396 76, 400 88, 408 86" />
+          </svg>
+
+          <p class="signature-label">Carl Stuart</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="finale">
+      <button class="btn btn-primary" id="finaleBtn">One last surprise ♥</button>
+    </div>
+  </section>
+
+  <!-- =================== FINALE MODAL =================== -->
+  <div class="modal" id="finaleModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-ribbon"><span>III · Years · Together</span></div>
+
+      <!-- Tulip bouquet garnish on the modal -->
+      <div class="modal-tulips" aria-hidden="true">
+        <svg class="tulip tulip-purple tulip-sway"         viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+        <svg class="tulip tulip-yellow tulip-sway delay-2" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+        <svg class="tulip tulip-purple tulip-sway delay-4" viewBox="0 0 60 110"><use href="#tulip-shape"/></svg>
+      </div>
+
+      <h2>Happy 3rd Anniversary,<br/><em>Leslie</em></h2>
+      <p>Thank you for being my favorite everything.<br/>Here's to forever — and then some.</p>
+      <p class="big-heart-small">♥</p>
+      <p class="modal-sig">I love you always, across every mile and universe.<br/>— Carl Stuart</p>
+      <button class="btn btn-ghost" id="closeModal">close</button>
+    </div>
+  </div>
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="foot">
+    <p>Made with <span class="heart">♥</span> for Leslie, by Carl Stuart</p>
+    <p class="small">Happy Anniversary, my love.</p>
+  </footer>
+
+  <!-- Music toggle -->
+  <button class="music-toggle" id="musicToggle" title="Our playlist" aria-label="Open playlist" aria-expanded="false" aria-controls="playlistPanel">♪</button>
+
+  <!-- Playlist panel (built by JS) -->
+  <div class="playlist-panel" id="playlistPanel" role="dialog" aria-label="Our playlist" aria-hidden="true"></div>
+
+  <!-- Now playing indicator (updated as you scroll) -->
+  <div class="now-playing" id="nowPlaying" aria-live="polite" aria-atomic="true">
+    <span class="np-icon">♫</span>
+    <span class="np-text">
+      <span class="np-label">now playing</span>
+      <span class="np-title"></span>
+    </span>
+  </div>
+
+  <!-- ============ SECRET LOVE EASTER-EGG (hidden, triggers on typing "leslie") ============ -->
+  <div class="secret-rain" id="secretRain" aria-hidden="true">
+    <div class="sr-banner">
+      <span class="sr-top">— secret message unlocked —</span>
+      <span class="sr-main">I&nbsp;<span class="sr-heart">❤</span>&nbsp;YOU,&nbsp;LESLIE</span>
+      <span class="sr-bot">(you just typed my heart open ♥)</span>
+    </div>
+  </div>
+
+  <!-- Little hint card for the easter egg -->
+  <div class="secret-hint" id="secretHint" aria-hidden="true">
+    <span class="sh-key">psst…</span> four secret words are hiding — try typing one ♥
+  </div>
+
+  <!-- Floating kiss counter (appears after first kiss) -->
+  <div class="kiss-counter" id="kissCounter" aria-live="polite" aria-hidden="true">
+    <span class="kc-kiss">💋</span>
+    <span class="kc-text"><b id="kcNum">0</b> kisses sent</span>
+  </div>
+
+  <!-- Firefly cursor trail canvas (ambient, subtle) -->
+  <canvas class="fireflies" id="firefliesCanvas" aria-hidden="true"></canvas>
+
+  <!-- Paper plane messages — container for planes that occasionally fly across -->
+  <div class="plane-layer" id="planeLayer" aria-hidden="true"></div>
+
+  <!-- Popup shown when she catches a paper plane -->
+  <div class="plane-note" id="planeNote" aria-hidden="true" role="dialog" aria-label="Paper plane message">
+    <button class="pn-x" id="pnX" type="button" aria-label="Close">×</button>
+    <div class="pn-paper">
+      <p class="pn-top">— a paper plane just landed —</p>
+      <p class="pn-msg" id="pnMsg">&nbsp;</p>
+      <p class="pn-sig">folded with love, Carl ✈</p>
+    </div>
+  </div>
+
+  <!-- "I miss you" floating heart — emergency hug -->
+  <button class="miss-btn" id="missBtn" type="button" title="press if you miss me" aria-label="I miss you">
+    <span class="mb-heart">♥</span>
+    <span class="mb-label">i miss you</span>
+  </button>
+
+  <!-- Full-screen hug overlay -->
+  <div class="miss-hug" id="missHug" aria-hidden="true">
+    <div class="mh-card" role="dialog" aria-label="A warm hug">
+      <div class="mh-glow" aria-hidden="true"></div>
+      <div class="mh-emoji">🤗</div>
+      <h3 class="mh-title" id="mhTitle">come here, baby.</h3>
+      <p class="mh-body" id="mhBody">&nbsp;</p>
+      <div class="mh-pulses" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <button class="mh-again" id="mhAgain" type="button">one more ♥</button>
+      <button class="mh-close" id="mhClose" type="button">i feel better now</button>
+    </div>
+  </div>
+
+  <!-- Fortune cookie — click to crack a love fortune -->
+  <button class="fortune-btn" id="fortuneBtn" type="button" title="crack a love fortune" aria-label="Open a fortune cookie">
+    <span class="fb-icon">🥠</span>
+  </button>
+  <div class="fortune-panel" id="fortunePanel" aria-hidden="true" role="dialog" aria-label="Love fortune">
+    <button class="fp-x" id="fpX" type="button" aria-label="Close">×</button>
+    <p class="fp-top">— your love fortune —</p>
+    <p class="fp-msg" id="fpMsg">&nbsp;</p>
+    <button class="fp-again" id="fpAgain" type="button">crack another ♥</button>
+  </div>
+
+  <script src="script.js?v=9"></script>
+</body>
+</html>
